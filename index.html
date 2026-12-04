@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New York WebWorks — Website Design for NYC Small Businesses</title>
+  <meta name="description" content="New York WebWorks builds fast, modern websites for New York's small businesses. Flat pricing from $497. Live in a week. Free preview before you pay.">
+  <style>
+    :root {
+      --navy: #0b2545;
+      --blue: #13315c;
+      --teal: #17629e;
+      --accent: #ff9f43;
+      --light: #f7f9fb;
+      --dark: #1a1a2e;
+      --text: #33415c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); line-height: 1.7; }
+    h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+    img { max-width: 100%; }
+
+    /* NAV */
+    nav { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
+    .logo { font-size: 22px; font-weight: 800; color: var(--navy); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta { background: var(--accent); color: var(--dark) !important; padding: 10px 22px; border-radius: 6px; }
+    @media (max-width: 800px) { .nav-links { display: none; } }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 100px 20px; text-align: center; }
+    .hero h1 { color: #fff; font-size: 46px; max-width: 800px; margin: 0 auto 20px; }
+    .hero p { font-size: 20px; opacity: .92; max-width: 600px; margin: 0 auto 36px; }
+    .btn { display: inline-block; background: var(--accent); color: var(--dark); font-weight: 700; padding: 15px 38px; border-radius: 8px; text-decoration: none; font-size: 18px; transition: transform .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 2px solid #fff; color: #fff; margin-left: 12px; }
+    @media (max-width: 600px) { .hero h1 { font-size: 32px; } .btn-outline { margin: 12px 0 0; } }
+
+    /* STATS BAR */
+    .stats { background: var(--dark); color: #fff; padding: 28px 20px; }
+    .stats-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; text-align: center; }
+    .stat strong { display: block; font-size: 30px; color: var(--accent); }
+    .stat span { font-size: 14px; opacity: .85; }
+
+    /* SECTIONS */
+    .section { max-width: 1100px; margin: 0 auto; padding: 80px 20px; }
+    .section h2 { font-size: 34px; margin-bottom: 12px; }
+    .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+    .lead { font-size: 18px; max-width: 700px; margin-bottom: 40px; }
+
+    /* SERVICES */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card { background: #fff; border: 1px solid #e6ecf2; border-radius: 12px; padding: 32px 28px; box-shadow: 0 4px 14px rgba(11,37,69,.06); }
+    .card h3 { font-size: 20px; margin: 14px 0 8px; }
+    .card p { font-size: 15px; }
+    .icon { font-size: 38px; }
+
+    /* PROCESS */
+    .process { background: var(--light); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; counter-reset: step; }
+    .step { background: #fff; border-radius: 12px; padding: 32px 24px; position: relative; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .step h3 { font-size: 18px; margin-bottom: 8px; }
+
+    /* PRICING */
+    .pricing-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 36px; }
+    .price-card { background: #fff; border-radius: 14px; padding: 36px 30px; box-shadow: 0 6px 20px rgba(11,37,69,.1); border: 1px solid #e6ecf2; }
+    .featured { border: 3px solid var(--accent); position: relative; }
+    .badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--dark); font-size: 12px; font-weight: 800; padding: 5px 14px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; }
+    .price { font-size: 44px; font-weight: 800; color: var(--navy); margin: 10px 0 4px; }
+    .per { font-size: 14px; color: #8a94a6; margin-bottom: 20px; }
+    .price-card ul { list-style: none; margin: 0 0 28px; }
+    .price-card li { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px solid #f0f3f7; font-size: 15px; }
+    .price-card li::before { content: "✓"; position: absolute; left: 0; color: #2ba84a; font-weight: 800; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-img { background: linear-gradient(135deg, var(--navy), var(--teal)); border-radius: 14px; height: 320px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; font-weight: 700; text-align: center; padding: 20px; }
+    .check-list { list-style: none; margin-top: 20px; }
+    .check-list li { padding: 8px 0 8px 30px; position: relative; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+
+    /* TESTIMONIALS */
+    .testimonials { background: var(--light); }
+    .quote { background: #fff; border-radius: 12px; padding: 30px; font-style: italic; box-shadow: 0 4px 14px rgba(11,37,69,.06); }
+    .quote strong { display: block; margin-top: 16px; font-style: normal; color: var(--navy); }
+
+    /* FAQ */
+    details { background: #fff; border: 1px solid #e6ecf2; border-radius: 10px; margin-bottom: 12px; padding: 18px 22px; }
+    summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+    details p { margin-top: 12px; }
+
+    /* CONTACT */
+    .contact { background: var(--dark); color: #fff; }
+    .contact h2 { color: #fff; }
+    form { max-width: 640px; margin-top: 30px; }
+    .form-row { display: flex; gap: 16px; }
+    @media (max-width: 600px) { .form-row { flex-direction: column; } }
+    input, textarea { width: 100%; padding: 14px 16px; margin-bottom: 16px; border: none; border-radius: 8px; font-size: 16px; font-family: inherit; }
+    button.btn { border: none; cursor: pointer; font-family: inherit; }
+
+    footer { background: #0a1830; color: #fff; padding: 36px 20px; text-align: center; font-size: 14px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">New York <span>WebWorks</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="nav-cta" href="#contact">Get a Free Preview</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Your customers are searching. Make sure they find you.</h1>
+  <p>We build fast, modern websites for New York's small businesses. Flat pricing, live in a week, and a free custom preview of your new site before you pay anything.</p>
+  <a class="btn" href="#contact">Get My Free Preview</a>
+  <a class="btn btn-outline" href="#pricing">See Pricing</a>
+</header>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><strong>$497</strong><span>Flat pricing. No surprises.</span></div>
+    <div class="stat"><strong>7 Days</strong><span>From kickoff to live website.</span></div>
+    <div class="stat"><strong>$0</strong><span>To see your new site first.</span></div>
+    <div class="stat"><strong>NYC</strong><span>All five boroughs + metro area.</span></div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <p class="kicker">What We Do</p>
+  <h2>Websites that turn searchers into customers</h2>
+  <p class="lead">We work with roofers, contractors, salons, shops, and restaurants across New York — businesses that win work on reputation but lose it online.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🖥️</div>
+      <h3>New Websites</h3>
+      <p>You have great reviews but no website — or a site that looks like 2012. We build a clean, modern site that makes people call you instead of the next guy.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>Mobile-First Design</h3>
+      <p>Over 70% of local searches happen on a phone. Every site we build looks and works flawlessly on the device your customers are actually using.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📍</div>
+      <h3>Google Business Profile</h3>
+      <p>Your Google listing is your new storefront. We optimize it so you show up when someone searches "near me" — photos, hours, services, reviews.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Fast &amp; Reliable Hosting</h3>
+      <p>Your site loads in under 2 seconds and stays online. We handle the technical side completely — you never touch a thing.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Contact &amp; Quote Forms</h3>
+      <p>Instant quote requests and messages delivered straight to your phone and inbox — so you never miss a job.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔧</div>
+      <h3>Ongoing Support</h3>
+      <p>New photos, price changes, seasonal offers — send us the update and it's done. Optional monthly plan, never required.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="section">
+    <p class="kicker">How It Works</p>
+    <h2>From first call to live website in one week</h2>
+    <p class="lead">No jargon, no endless meetings, no mystery invoices.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Free Preview</h3><p>We build a draft of your new site based on your reviews, photos, and services — before you pay anything.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>You Say Yes</h3><p>Love the preview? Pick your package and approve. It takes one phone call or email.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>We Build</h3><p>Your full site goes up fast — every page, form, and detail, with two rounds of your feedback included.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>You're Live</h3><p>We launch, connect your site to Google, and hand you the keys. Updates are always just an email away.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <p class="kicker">Pricing</p>
+  <h2>Simple, flat, honest pricing</h2>
+  <p class="lead">You'll know the full price before we start. Always.</p>
+  <div class="pricing-cards">
+    <div class="price-card">
+      <h3>Starter</h3>
+      <div class="price">$497</div>
+      <div class="per">one-time</div>
+      <ul>
+        <li>3–5 page professional website</li>
+        <li>Mobile-friendly design</li>
+        <li>Contact form</li>
+        <li>Google Maps &amp; directions</li>
+        <li>Google Business Profile cleanup</li>
+        <li>One revision round</li>
+      </ul>
+      <a class="btn" href="#contact">Get Started</a>
+    </div>
+    <div class="price-card featured">
+      <div class="badge">Most Popular</div>
+      <h3>Standard</h3>
+      <div class="price">$997</div>
+      <div class="per">one-time</div>
+      <ul>
+        <li>Everything in Starter</li>
+        <li>Quote / booking request form</li>
+        <li>Local SEO setup</li>
+        <li>Photo gallery &amp; services pages</li>
+        <li>Two revision rounds</li>
+        <li>30 days of free updates</li>
+      </ul>
+      <a class="btn" href="#contact">Get Started</a>
+    </div>
+    <div class="price-card">
+      <h3>Growth</h3>
+      <div class="price">$49<span style="font-size:20px;">/mo</span></div>
+      <div class="per">optional add-on after any package</div>
+      <ul>
+        <li>Hosting &amp; maintenance fully managed</li>
+        <li>Unlimited small edits</li>
+        <li>Monthly Google listing updates</li>
+        <li>Priority support</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <a class="btn" href="#contact">Ask About It</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-img">🗽<br>Based in New York.<br>Built for New York.</div>
+    <div>
+      <p class="kicker">About Us</p>
+      <h2>A small studio that treats you like a neighbor</h2>
+      <p style="margin-top:16px;">New York WebWorks was founded on a simple observation: the best roofers, stylists, and shop owners in this city often have the worst websites — or none at all. Agencies want $5,000 and three months. Your nephew means well but never finishes.</p>
+      <ul class="check-list">
+        <li>You work directly with the people building your site</li>
+        <li>Flat pricing agreed before we start — no surprises</li>
+        <li>We build your free preview first, so there's zero risk</li>
+        <li>Local to NYC — reachable by phone, email, or coffee</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section">
+    <p class="kicker">Clients</p>
+    <h2>What our clients say</h2>
+    <p class="lead" style="font-style:italic;">We're just getting started — real client testimonials will live here soon. In the meantime, ask us for live examples of our work.</p>
+    <div class="grid">
+      <div class="quote">"[Client testimonial — to be added after our first projects]"<strong>— [Client Name], [Business Type]</strong></div>
+      <div class="quote">"[Client testimonial — to be added after our first projects]"<strong>— [Client Name], [Business Type]</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <p class="kicker">FAQ</p>
+  <h2>Questions we get a lot</h2>
+  <div style="margin-top:30px;">
+    <details>
+      <summary>What if I already have a website?</summary>
+      <p>Even better — we'll review it free and tell you honestly if it's worth keeping. If it needs replacing, you keep your web address and we upgrade everything behind it.</p>
+    </details>
+    <details>
+      <summary>Do I really get a free preview before paying?</summary>
+      <p>Yes. We build a draft of your homepage using your business info and send you a private link. If you don't like it, you owe nothing and keep the draft as inspiration.</p>
+    </details>
+    <details>
+      <summary>What about the domain name and hosting?</summary>
+      <p>Your domain is yours (typically ~$10-15/year) and we set everything up for you. Hosting, security, and backups are included while we manage your site.</p>
+    </details>
+    <details>
+      <summary>Are there monthly fees?</summary>
+      <p>Not required. $497 or $997 once and the site is yours. Our optional $49/month plan covers ongoing updates and management — many clients add it later, when they see how painless we make it.</p>
+    </details>
+    <details>
+      <summary>What if I need changes later?</summary>
+      <p>Email or call us. Small edits on the Standard package are free for 30 days; after that, small changes are $25 or included in the Growth plan.</p>
+    </details>
+    <details>
+      <summary>How do payments work?</summary>
+      <p>Secure online invoice via Stripe. Pay by card or bank transfer. Nothing is charged until you've approved everything in writing.</p>
+    </details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section">
+    <p class="kicker">Get Started</p>
+    <h2>Get your free website preview</h2>
+    <p style="margin-top:12px; opacity:.9;">Tell us about your business. We'll build your draft and send a private link — usually within days. No payment, no obligation.</p>
+    <form name="contact" method="POST" data-netlify="true">
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="text" name="business" placeholder="Business name" required>
+      </div>
+      <div class="form-row">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="tel" name="phone" placeholder="Phone">
+      </div>
+      <textarea name="message" rows="4" placeholder="What does your business do? (e.g., roofing in Staten Island) — include your current website if you have one."></textarea>
+      <button class="btn" type="submit">Send — Get My Free Preview</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p><strong>New York WebWorks</strong> · New York, NY · <a href="#contact">hello@newyorkwebworks.com</a></p>
+  <p style="margin-top:8px; opacity:.7;">© 2025 New York WebWorks. Websites for New York's small businesses.</p>
+</footer>
+
+</body>
+</html>
